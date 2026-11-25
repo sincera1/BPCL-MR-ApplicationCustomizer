@@ -1,3 +1,7 @@
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
 :global(*) {
   box-sizing: border-box;
 }
@@ -18,11 +22,14 @@
 
 :global {
   --bs-font-sans-serif:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* SharePoint Full Width Fix */
+
+/* =====================================
+   SHAREPOINT FULL WIDTH FIX
+===================================== */
 
 :global(.CanvasZoneSectionContainer),
 :global(#workbenchPageContent),
@@ -39,24 +46,16 @@
   background: #ffffff !important;
 }
 
+
 /* =====================================
    NAVBAR
 ===================================== */
+
 .mainNavbar {
   background: #fff;
   position: sticky;
   top: 0;
   z-index: 999999;
-  // width: 100%;
-  // box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
-
-  // align-items: center;
-  // background: #fff;
-  // display: flex;
-  // height: 41px;
-  // justify-content: space-between;
-  // padding: 0 12px 0 42px;
-  // position: relative;
 }
 
 .navbarContainer {
@@ -64,7 +63,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  // padding: 10px 25px;
   padding: 0 12px 0 18px;
   gap: 20px;
   height: 41px;
@@ -87,7 +85,10 @@
   color: #000;
 }
 
-/* DESKTOP MENU */
+
+/* =====================================
+   DESKTOP MENU
+===================================== */
 
 .navMenu {
   display: grid;
@@ -99,10 +100,8 @@
 
 .navLinks {
   display: flex;
-  // justify-content: center;
   align-items: center;
   gap: 16px;
-
   color: #032492 !important;
   font-size: 14px;
   font-weight: 600;
@@ -119,7 +118,7 @@
 
 .timestamp {
   padding-top: 6px;
-  margin-bottom: 0px;
+  margin-bottom: 0;
   font-size: 12px;
   font-weight: 600;
   color: #032492;
@@ -128,13 +127,10 @@
 
 .navLink {
   text-decoration: none !important;
-  // color: #000 !important;
   color: #032492;
-  // font-size: 12px;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  text-transform: lowercase;
   text-transform: capitalize !important;
 }
 
@@ -142,26 +138,27 @@
   color: #dba300 !important;
 }
 
-// .languageWrapper {
-//   margin-left: 20px;
-// }
+
+/* =====================================
+   LANGUAGE SELECT
+===================================== */
 
 .languageSelect {
-  // height: 40px;
   height: 30px;
-  // min-width: 125px;
   min-width: 100px;
   border-radius: 25px;
   border: 1px solid #000;
-  // color: #032492;
   padding: 0 40px 0 15px;
   font-size: 12px;
   font-weight: 600;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+
   background-color: #fff;
+
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23000' d='M5.5 7.5L10 12l4.5-4.5z'/%3E%3C/svg%3E") !important;
+
   background-repeat: no-repeat !important;
   background-position: right 15px center !important;
   background-size: 20px !important;
@@ -171,15 +168,244 @@
   display: none;
 }
 
-/* ===========================
+
+/* =====================================
+   DROPDOWN BASE
+===================================== */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+}
+
+
+/* =====================================
+   DYNAMIC MEGA MENU
+   MAXIMUM 13 ITEMS PER COLUMN
+===================================== */
+
+@media (min-width: 992px) {
+
+  /* TOP LEVEL MEGA MENU */
+
+  .navLinks > .dropdown > .dropdownMenu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+
+    width: max-content;
+    max-width: calc(100vw - 20px);
+
+    /* 13 items vertically */
+    grid-template-rows: repeat(14, minmax(25px, auto));
+
+    /* After 13 items, start next column */
+    grid-auto-flow: column;
+
+    /* Width of each column */
+    grid-auto-columns: 200px;
+
+    grid-template-columns: none;
+    gap: 0;
+
+    // overflow-x: auto;
+    overflow-y: visible;
+
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 10000;
+  }
+
+  /* OPEN TOP LEVEL MENU */
+
+  .navLinks > .dropdown:hover > .dropdownMenu,
+  .navLinks > .dropdown:focus-within > .dropdownMenu {
+    display: grid !important;
+  }
+
+
+  /* =====================================
+     NESTED SUBMENUS
+  ===================================== */
+
+  .dropdownMenu > .dropdown {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .dropdownMenu > .dropdown > .dropdownMenu {
+    display: none;
+
+    position: absolute;
+    top: 0;
+    left: 100%;
+    right: auto;
+
+    width: max-content;
+    min-width: 100px;
+
+    // max-width: calc(100vw - 20px);
+
+    /* 13 items in every nested column */
+    // grid-template-rows: repeat(14, minmax(25px, auto));
+
+    /* Create columns automatically */
+    // grid-auto-flow: column;
+    // grid-auto-columns: 240px;
+
+    // grid-template-columns: none;
+    // gap: 0;
+
+    overflow: visible;
+
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 10001;
+  }
+
+
+  /* OPEN NESTED SUBMENUS */
+
+  .dropdownMenu > .dropdown:hover > .dropdownMenu,
+  .dropdownMenu > .dropdown:focus-within > .dropdownMenu {
+    display: grid !important;
+  }
+
+
+  /* =====================================
+     SUBMENU WRAPPERS
+  ===================================== */
+
+  .dropdownMenu > .dropdown > .dropdownMenu > .dropdown {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+
+  /* =====================================
+     LAST TWO TOP LEVEL MENUS OPEN LEFT
+  ===================================== */
+
+  .navLinks > .dropdown:nth-last-child(-n + 2) > .dropdownMenu {
+    left: auto;
+    right: 0;
+  }
+
+}
+
+
+/* =====================================
+   OPEN LAST NESTED SUBMENU UPWARDS
+===================================== */
+
+// .dropdownMenu > .dropdown:last-child > .dropdownMenu {
+//   top: auto !important;
+//   bottom: 0 !important;
+// }
+
+
+/* =====================================
+   DROPDOWN LINKS
+===================================== */
+
+.dropdownMenu .dropdownItem {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 25px;
+  box-sizing: border-box;
+
+  padding: 7px;
+
+  color: #032492;
+  background: #fff;
+
+  text-decoration: none;
+  white-space: normal;
+  font-size: 12px;
+}
+
+.dropdownMenu .dropdownItem:hover {
+  background: #032492;
+  border-left: 4px solid #dba300;
+  color: #fff;
+}
+
+
+/* =====================================
+   MENU ARROWS
+===================================== */
+
+/* Top-level arrow */
+
+.navLinks > .dropdown > .navLink::after {
+  content: "▼";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 9px;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.navLinks > .dropdown:hover > .navLink::after {
+  transform: rotate(180deg);
+}
+
+
+/* Nested right arrow */
+
+.dropdownMenu > .dropdown > .dropdownItem::after {
+  content: "›";
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.navLinks > .dropdown > .navLink {
+  white-space: nowrap;
+}
+
+
+/* =====================================
    MOBILE + TABLET
-=========================== */
+   FIXED FOR MOBILE/TABLET ONLY
+===================================== */
 
 @media (max-width: 991px) {
+
+  /* Allow navbar to expand when menu opens */
   .navbarContainer {
     flex-wrap: wrap;
     position: relative;
+    height: auto;
+    min-height: 41px;
+    align-items: center;
   }
+
+
+  /* =====================================
+     MOBILE MENU BUTTON
+  ===================================== */
 
   .menuBtn {
     display: block;
@@ -189,50 +415,278 @@
     background: transparent;
     cursor: pointer;
     z-index: 9999;
+    line-height: 1;
+    padding: 0 5px;
   }
+
+
+  /* =====================================
+     MOBILE / TABLET MENU
+  ===================================== */
 
   .navMenu {
     display: none;
     width: 100%;
     flex-basis: 100%;
-    margin-top: 10px;
+    margin-top: 0;
+
     flex-direction: column !important;
     align-items: stretch !important;
+
+    background: #fff;
+
+    position: relative;
+    z-index: 9998;
+
+    padding: 5px 0 10px 0;
   }
+
+
+  /* =====================================
+     OPEN MOBILE MENU
+  ===================================== */
 
   :global(.bpcl-mobile-open) {
     display: block !important;
     width: 100%;
   }
 
+
+  /* =====================================
+     MOBILE MAIN LINKS
+  ===================================== */
+
   .navLinks {
     display: flex;
     flex-direction: column;
+
     width: 100%;
+
     gap: 0;
+
+    background: #fff;
   }
+
 
   .navLink {
     width: 100%;
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  }
+    padding: 10px 12px;
 
-  .languageWrapper {
-    width: 100%;
-    margin: 15px 0 0 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
     display: block;
   }
 
+
+  /* =====================================
+     MOBILE TOP LEVEL DROPDOWN
+  ===================================== */
+
+  .navLinks > .dropdown {
+    display: block;
+    width: 100%;
+  }
+
+
+  .navLinks > .dropdown > .dropdownMenu {
+    position: static;
+
+    display: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    max-height: 50vh;
+
+    overflow-y: auto;
+
+    /* One column on mobile/tablet */
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+
+    box-shadow: none;
+
+    border-top: 0;
+
+    padding-left: 12px;
+
+    background: #fff;
+  }
+
+
+  /* Do not open dropdown on hover */
+
+  .navLinks > .dropdown:hover > .dropdownMenu {
+    display: none;
+  }
+
+
+  /* Open dropdown when focused */
+
+  .navLinks > .dropdown:focus-within > .dropdownMenu {
+    display: grid;
+  }
+
+
+  /* =====================================
+     MOBILE NESTED DROPDOWN
+  ===================================== */
+
+  .dropdownMenu > .dropdown > .dropdownMenu {
+    position: static;
+
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto !important;
+
+    display: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    max-height: 40vh;
+
+    overflow-y: auto;
+
+    /* Disable multi-column layout */
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+
+    padding-left: 12px;
+
+    box-shadow: none;
+
+    background: #fff;
+  }
+
+
+  .dropdownMenu > .dropdown:hover > .dropdownMenu {
+    display: none;
+  }
+
+
+  .dropdownMenu > .dropdown:focus-within > .dropdownMenu {
+    display: block;
+  }
+
+
+  /* =====================================
+     LANGUAGE SECTION
+  ===================================== */
+
+  .languageWrapper {
+    width: 100%;
+
+    margin: 10px 0 0 0;
+
+    display: block;
+  }
+
+
   .languageSelect {
     width: 100%;
-    margin-top: 12px;
+    margin-top: 8px;
   }
+
+
+  /* =====================================
+     LAST TWO TOP LEVEL MENUS
+  ===================================== */
+
+  .navLinks > .dropdown:nth-last-child(-n + 2) > .dropdownMenu {
+    left: auto;
+    right: auto;
+  }
+
 }
 
-/* ===================================
+
+/* =====================================
+   SMALLER LAPTOP SCREENS
+===================================== */
+
+@media (max-width: 1366px) {
+
+  .navLink {
+    font-size: 12px;
+  }
+
+  .logoImg {
+    width: 100px;
+    height: 25px;
+  }
+
+  .dropdownItem {
+    font-size: 10px;
+  }
+
+  .navLinks > .dropdown > .dropdownMenu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+
+    width: max-content;
+    max-width: calc(100vw - 20px);
+
+    /* 13 items vertically */
+    grid-template-rows: repeat(14, minmax(25px, auto));
+
+    /* After 13 items, start next column */
+    grid-auto-flow: column;
+
+    grid-auto-columns: 160px;
+
+    grid-template-columns: none;
+    gap: 0;
+
+    // overflow-x: auto;
+    overflow-y: visible;
+
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 10000;
+  }
+
+  .dropdownMenu .dropdownItem {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 25px;
+    box-sizing: border-box;
+
+    padding: 3px 8px 3px 8px;
+
+    color: #032492;
+    background: #fff;
+
+    text-decoration: none;
+
+    white-space: normal;
+
+    font-size: 10px;
+  }
+
+}
+
+
+/* =====================================
    FOOTER
-=================================== */
+===================================== */
 
 .footerSection {
   background: #d0a100;
@@ -271,9 +725,13 @@
   text-decoration: underline;
 }
 
-/* Footer Mobile */
+
+/* =====================================
+   FOOTER MOBILE
+===================================== */
 
 @media (max-width: 768px) {
+
   .footerContent {
     flex-direction: column;
     text-align: center;
@@ -284,202 +742,17 @@
     justify-content: center;
     gap: 12px;
   }
+
 }
+
+
+/* =====================================
+   SHAREPOINT APP CHROME
+===================================== */
 
 :global {
   [data-automationid="AppChrome"] {
     border-radius: 0 !important;
     margin: 0 !important;
-  }
-}
-/* =====================================
-   MULTI-LEVEL DROPDOWN / MEGA MENU
-===================================== */
-
-/* Dropdown wrapper */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-/* All dropdown panels are hidden by default */
-.dropdownMenu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: -40%;
-  // right: 0;
-  // min-width: 220px;
-  width: max-content;
-  // max-width: 90vw;
-  max-width: 61vw;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 10000;
-}
-
-/* Top-level dropdown: 3-column mega menu */
-.navLinks > .dropdown > .dropdownMenu {
-  // width: 660px;
-  // max-width: 40vw;
-  // max-height: 70vh;
-  // overflow-y: auto;
-  // height: 410px;
-  // overflow-y: auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-}
-
-/* Open top-level mega menu */
-.navLinks > .dropdown:hover > .dropdownMenu,
-.navLinks > .dropdown:focus-within > .dropdownMenu {
-  display: grid;
-}
-
-/* Nested dropdown rows */
-.dropdownMenu > .dropdown {
-  display: block;
-  width: 100%;
-}
-
-/* Nested dropdown panel opens to the right and stays one column */
-.dropdownMenu > .dropdown > .dropdownMenu {
-  top: 0;
-  left: 100%;
-  width: max-content;
-  min-width: 220px;
-  max-width: 360px;
-  max-height: 70vh;
-  overflow-y: auto;
-  grid-template-columns: 1fr;
-  border-top: 0;
-}
-
-/* Open nested dropdowns */
-.dropdownMenu > .dropdown:hover > .dropdownMenu,
-.dropdownMenu > .dropdown:focus-within > .dropdownMenu {
-  display: block;
-}
-
-/* Links inside dropdowns */
-.dropdownMenu .dropdownItem {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 14px;
-  color: #032492;
-  background: #fff;
-  text-decoration: none;
-  white-space: normal;
-  font-size: 13px;
-}
-
-/* Dropdown link hover */
-.dropdownMenu .dropdownItem:hover {
-  background: #032492;
-  border-left: 4px solid #dba300;
-  color: #fff;
-}
-
-/* Arrow on top-level items that have children */
-.navLinks > .dropdown > .navLink::after {
-  content: "▼";
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 9px;
-  vertical-align: middle;
-  transition: transform 0.2s ease;
-}
-
-/* Rotate top-level arrow on hover */
-.navLinks > .dropdown:hover > .navLink::after {
-  transform: rotate(180deg);
-}
-
-/* Right-facing arrow on nested items that have children */
-.dropdownMenu > .dropdown > .dropdownItem::after {
-  content: "›";
-  margin-left: 16px;
-  flex-shrink: 0;
-}
-
-/* Keep top-level navigation links on one line */
-.navLinks > .dropdown > .navLink {
-  white-space: nowrap;
-}
-
-/* =====================================
-   MOBILE DROPDOWN ADJUSTMENTS
-===================================== */
-
-@media (max-width: 991px) {
-  .navLinks > .dropdown {
-    display: block;
-    width: 100%;
-  }
-
-  /* Mobile dropdowns stack in one column */
-  .navLinks > .dropdown > .dropdownMenu {
-    position: static;
-    display: none;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    max-height: 50vh;
-    overflow-y: auto;
-    grid-template-columns: 1fr;
-    box-shadow: none;
-    border-top: 0;
-    padding-left: 12px;
-  }
-
-  /* Do not open menus on hover on touch-sized layouts */
-  .navLinks > .dropdown:hover > .dropdownMenu {
-    display: none;
-  }
-
-  .navLinks > .dropdown:focus-within > .dropdownMenu {
-    display: grid;
-  }
-
-  /* Nested mobile menus remain in document flow */
-  .dropdownMenu > .dropdown > .dropdownMenu {
-    position: static;
-    left: auto;
-    top: auto;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    max-height: 40vh;
-    overflow-y: auto;
-    padding-left: 12px;
-    box-shadow: none;
-  }
-
-  .dropdownMenu > .dropdown:hover > .dropdownMenu {
-    display: none;
-  }
-
-  .dropdownMenu > .dropdown:focus-within > .dropdownMenu {
-    display: block;
-  }
-}
-
-/* =====================================
-   OPEN LAST 2 TOP-LEVEL MENUS TO THE LEFT
-===================================== */
-/* Main dropdown of the last 2 navbar items */
-.navLinks > .dropdown:nth-last-child(-n + 2) > .dropdownMenu {
-  left: auto;
-  right: 0;
-}
-
-/* Keep mobile dropdowns unchanged */
-@media (max-width: 991px) {
-  .navLinks > .dropdown:nth-last-child(-n + 2) > .dropdownMenu {
-    left: auto;
-    right: auto;
   }
 }
