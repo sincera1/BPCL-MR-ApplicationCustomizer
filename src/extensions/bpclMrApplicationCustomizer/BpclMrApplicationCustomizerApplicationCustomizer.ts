@@ -2,6 +2,10 @@
 import { Log } from '@microsoft/sp-core-library';
 import styles from './BpclMrApplicationCustomizer.module.scss';
 import Logo from './assets/MRIonnectlogo.png';
+import eoffice from './assets/eOffice.png';
+import bitss from './assets/bitss.png';
+import myportal from './assets/myportal.png';
+import myteam from './assets/info.png'
 
 import {
   BaseApplicationCustomizer,
@@ -138,129 +142,134 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
     document.head.appendChild(style);
   }
 
-  
-private async _renderTop(): Promise<void> {
 
-  if (document.getElementById('bpcl-custom-navbar')) {
-    return;
-  }
+  private async _renderTop(): Promise<void> {
 
-  this._top =
-    this.context.placeholderProvider.tryCreateContent(
-      PlaceholderName.Top
-    );
-
-  if (!this._top || !this._top.domElement) {
-    return;
-  }
-
-  const selectedLanguage =
-    localStorage.getItem('MRLanguage') || 'English';
-
-  // Get the appropriate menu title for the selected language.
-  const getMenuTitle = (item: IMenuItem): string => {
-
-    if (selectedLanguage === 'Hindi') {
-      return item.TitleHindi || item.LinkTitle || '';
+    if (document.getElementById('bpcl-custom-navbar')) {
+      return;
     }
 
-    if (selectedLanguage === 'Marathi') {
-      return item.TitleMarathi || item.LinkTitle || '';
+    this._top =
+      this.context.placeholderProvider.tryCreateContent(
+        PlaceholderName.Top
+      );
+
+    if (!this._top || !this._top.domElement) {
+      return;
     }
 
-    return item.LinkTitle || '';
-  };
+    const selectedLanguage =
+      localStorage.getItem('MRLanguage') || 'English';
 
-  // Escape dynamic values before inserting them into HTML.
-  const escapeHtml = (value: string): string => {
+    // Get the appropriate menu title for the selected language.
+    const getMenuTitle = (item: IMenuItem): string => {
 
-    return value.replace(/[&<>"']/g, (char: string) => {
+      if (selectedLanguage === 'Hindi') {
+        return item.TitleHindi || item.LinkTitle || '';
+      }
 
-      const entities: { [key: string]: string } = {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      };
+      if (selectedLanguage === 'Marathi') {
+        return item.TitleMarathi || item.LinkTitle || '';
+      }
 
-      return entities[char];
-    });
-  };
+      return item.LinkTitle || '';
+    };
 
-  // Resolve SharePoint Hyperlink column values.
-  const getMenuUrl = (item: IMenuItem): string => {
+    // Escape dynamic values before inserting them into HTML.
+    const escapeHtml = (value: string): string => {
 
-    const redirectUrl = item.RedirectURL;
+      return value.replace(/[&<>"']/g, (char: string) => {
 
-    if (redirectUrl && typeof redirectUrl === 'object') {
-      return redirectUrl.Url || '#';
-    }
+        const entities: { [key: string]: string } = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        };
 
-    return (redirectUrl as unknown as string) || '#';
-  };
+        return entities[char];
+      });
+    };
 
-  // Identify top-level menu items.
-  const parentItems = this._menuItems.filter(
-    (item: IMenuItem) =>
-      !item.ParentMenu || !item.ParentMenu.Id
-  );
+    // Resolve SharePoint Hyperlink column values.
+    const getMenuUrl = (item: IMenuItem): string => {
 
-  // Get direct children of a menu item.
-  const getChildItems = (parentId: number): IMenuItem[] => {
+      const redirectUrl = item.RedirectURL;
 
-    return this._menuItems.filter(
+      if (redirectUrl && typeof redirectUrl === 'object') {
+        return redirectUrl.Url || '#';
+      }
+
+      return (redirectUrl as unknown as string) || '#';
+    };
+
+    // Identify top-level menu items.
+    const parentItems = this._menuItems.filter(
       (item: IMenuItem) =>
-        !!item.ParentMenu &&
-        Number(item.ParentMenu.Id) === Number(parentId)
+        !item.ParentMenu || !item.ParentMenu.Id
     );
-  };
 
-  // Recursively render menu items and nested dropdowns.
-  const renderMenuItem = (
-    item: IMenuItem,
-    ancestorIds: number[] = [],
-    isNested: boolean = false
-  ): string => {
+    // Get direct children of a menu item.
+    const getChildItems = (parentId: number): IMenuItem[] => {
 
-    // Prevent infinite recursion if the list contains a circular parent reference.
-    if (ancestorIds.indexOf(item.Id) !== -1) {
-      return '';
-    }
+      return this._menuItems.filter(
+        (item: IMenuItem) =>
+          !!item.ParentMenu &&
+          Number(item.ParentMenu.Id) === Number(parentId)
+      );
+    };
 
-    const title = escapeHtml(getMenuTitle(item));
-    const url = escapeHtml(getMenuUrl(item));
+    // Recursively render menu items and nested dropdowns.
+    const renderMenuItem = (
+      item: IMenuItem,
+      ancestorIds: number[] = [],
+      isNested: boolean = false
+    ): string => {
 
-    const childItems = getChildItems(item.Id);
+      // Prevent infinite recursion if the list contains a circular parent reference.
+      if (ancestorIds.indexOf(item.Id) !== -1) {
+        return '';
+      }
 
-    // Render a normal link when there are no children.
-    if (childItems.length === 0) {
+      const title = escapeHtml(getMenuTitle(item));
+      const url = escapeHtml(getMenuUrl(item));
+      const icon = item.IconClass
+        ? `<i class="${escapeHtml(item.IconClass)}"></i>`
+        : '';
 
-      return `
+      const childItems = getChildItems(item.Id);
+
+      // Render a normal link when there are no children.
+      if (childItems.length === 0) {
+
+        return `
         <a
           href="${url}"
           class="${isNested ? styles.dropdownItem : styles.navLink}">
+          ${!isNested ? icon : ''}
           ${title}
         </a>
       `;
-    }
+      }
 
-    // Render each child, including any further nested levels.
-    const nextAncestorIds = [...ancestorIds, item.Id];
+      // Render each child, including any further nested levels.
+      const nextAncestorIds = [...ancestorIds, item.Id];
 
-    const childMenuHtml = childItems
-      .map((child: IMenuItem) =>
-        renderMenuItem(child, nextAncestorIds, true)
-      )
-      .join('');
+      const childMenuHtml = childItems
+        .map((child: IMenuItem) =>
+          renderMenuItem(child, nextAncestorIds, true)
+        )
+        .join('');
 
-    return `
+      return `
       <div class="${styles.dropdown}">
 
         <a
           href="${url}"
           class="${isNested ? styles.dropdownItem : styles.navLink}"
           aria-haspopup="true">
+          ${!isNested ? icon : ''}
           ${title}
           
         </a>
@@ -271,14 +280,14 @@ private async _renderTop(): Promise<void> {
 
       </div>
     `;
-  };
+    };
 
-  // Generate the complete navigation menu.
-  const menuHtml = parentItems
-    .map((item: IMenuItem) => renderMenuItem(item))
-    .join('');
+    // Generate the complete navigation menu.
+    const menuHtml = parentItems
+      .map((item: IMenuItem) => renderMenuItem(item))
+      .join('');
 
-  this._top.domElement.innerHTML = `
+    this._top.domElement.innerHTML = `
 
     <div id="bpcl-custom-navbar" class="${styles.mainNavbar}">
 
@@ -307,6 +316,27 @@ private async _renderTop(): Promise<void> {
 
           <div class="${styles.languageWrapper}">
 
+    <div class="d-flex">
+ 
+    <a  id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="My Team">
+  <img src="${myteam}" class="${styles.menuequicklinksIcon}" alt="myteam" />
+ 
+  </a>
+ 
+  <a href="https://ep.corp.bharatpetroleum.com/irj/portal#Shell-home"  target="_blank" rel="noopener noreferrer" title="My Portal">
+  <img src="${myportal}" class="${styles.menuequicklinksIcon}" alt="myportal" />
+  </a>
+ 
+     <a href="https://eoffice.bpcl.in/cas/login?service=https%3A%2F%2Feoffice.bpcl.in%2Flogin.php" target="_blank" rel="noopener noreferrer" title="EOffice">
+  <img src="${eoffice}" class="${styles.menuequicklinksIcon}" alt="eoffice" />
+  </a>
+ 
+   <a href="https://bpwebapps.corp.bharatpetroleum.com/BITSS?utm_source=sp&utm_medium=nb"  target="_blank" rel="noopener noreferrer" title="BITSS">
+  <img src="${bitss}" class="${styles.menuequicklinksIcon}" alt="bitss" />
+  </a>
+ 
+   
+</div>
             <span
               id="mrCurrentDateTime"
               class="${styles.timestamp}">
@@ -343,62 +373,62 @@ private async _renderTop(): Promise<void> {
     </div>
   `;
 
-  // Mobile menu toggle.
-  const menuBtn = document.getElementById(
-    'bpclMenuBtn'
-  ) as HTMLButtonElement | null;
+    // Mobile menu toggle.
+    const menuBtn = document.getElementById(
+      'bpclMenuBtn'
+    ) as HTMLButtonElement | null;
 
-  const menu = document.getElementById('bpclMenu');
+    const menu = document.getElementById('bpclMenu');
 
-  if (menuBtn && menu) {
+    if (menuBtn && menu) {
 
-    menuBtn.addEventListener('click', () => {
+      menuBtn.addEventListener('click', () => {
 
-      const isOpen =
-        menu.classList.toggle('bpcl-mobile-open');
+        const isOpen =
+          menu.classList.toggle('bpcl-mobile-open');
 
-      menuBtn.textContent = isOpen ? '✕' : '☰';
+        menuBtn.textContent = isOpen ? '✕' : '☰';
 
-      menuBtn.setAttribute(
-        'aria-expanded',
-        String(isOpen)
-      );
-    });
-  }
-
-  // Language selector.
-  const languageSelector = document.getElementById(
-    'mrLanguageSelector'
-  ) as HTMLSelectElement | null;
-
-  if (languageSelector) {
-
-    languageSelector.addEventListener(
-      'change',
-      async (e: Event) => {
-
-        const selectedValue =
-          (e.target as HTMLSelectElement).value;
-
-        localStorage.setItem(
-          'MRLanguage',
-          selectedValue
+        menuBtn.setAttribute(
+          'aria-expanded',
+          String(isOpen)
         );
+      });
+    }
 
-        if (this._top) {
-          this._top.dispose();
-          this._top = undefined;
+    // Language selector.
+    const languageSelector = document.getElementById(
+      'mrLanguageSelector'
+    ) as HTMLSelectElement | null;
+
+    if (languageSelector) {
+
+      languageSelector.addEventListener(
+        'change',
+        async (e: Event) => {
+
+          const selectedValue =
+            (e.target as HTMLSelectElement).value;
+
+          localStorage.setItem(
+            'MRLanguage',
+            selectedValue
+          );
+
+          if (this._top) {
+            this._top.dispose();
+            this._top = undefined;
+          }
+
+          await this._renderTop();
+
+          window.dispatchEvent(
+            new CustomEvent('languageChanged')
+          );
         }
-
-        await this._renderTop();
-
-        window.dispatchEvent(
-          new CustomEvent('languageChanged')
-        );
-      }
-    );
+      );
+    }
   }
-}
 
 
   private _renderBottom(): void {

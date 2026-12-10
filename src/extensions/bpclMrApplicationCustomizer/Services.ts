@@ -8,6 +8,7 @@ export interface IMenuItem {
     LinkTitle: string;
     TitleHindi: string;
     TitleMarathi: string;
+    IconClass: string;
     RedirectURL: {
         Url: string;
         Description: string;
@@ -39,6 +40,7 @@ export default class Services {
                 "TitleHindi",
                 "TitleMarathi",
                 "RedirectURL",
+                "IconClass",
                 "Sequence",
                 "IsActive",
                 "ParentMenu/Id",
