@@ -5,7 +5,8 @@ import Logo from './assets/MRIonnectlogo.png';
 import eoffice from './assets/eOffice.png';
 import bitss from './assets/bitss.png';
 import myportal from './assets/myportal.png';
-import myteam from './assets/info.png'
+import myteam from './assets/info.png';
+import Home from './assets/HomeIcon.png';
 
 import {
   BaseApplicationCustomizer,
@@ -317,8 +318,13 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
           <div class="${styles.languageWrapper}">
 
     <div class="d-flex">
+
+    <a  href="https://bharatpetroleum.sharepoint.com/sites/dev-mumbai-refinery/"  id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="Home">
+  <img src="${Home}" class="${styles.menuequicklinksIcon}" alt="Home" />
  
-    <a  id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="My Team">
+  </a>
+ 
+    <a  href="https://bharatpetroleum.sharepoint.com/sites/Iconnect" id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="Iconnect">
   <img src="${myteam}" class="${styles.menuequicklinksIcon}" alt="myteam" />
  
   </a>
@@ -464,7 +470,7 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
 
           <div class="${styles.footerRight}">
             <a href="#">Feedback</a>
-            <a href="#">Help</a>
+            <a href="http://rfwebnew/sites/Newrfweb/general/MRHlpdskNos_Aug2017/h17.html" target="_blank" rel="noopener noreferrer">Help</a>
           </div>
 
         </div>
