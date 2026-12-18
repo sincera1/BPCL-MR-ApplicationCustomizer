@@ -2,6 +2,8 @@ import { SPFI } from "@pnp/sp";
 import "@pnp/sp/webs";
 import "@pnp/sp/lists";
 import "@pnp/sp/items";
+import "@pnp/sp/site-groups/web";
+import "@pnp/sp/site-users/web";
 
 export interface IMenuItem {
     Id: number;
@@ -53,4 +55,19 @@ export default class Services {
 
         return items;
     }
+
+    public async getVisitorsGroupCount(): Promise<number> {
+    try {
+        const visitors = await this._sp.web
+            .associatedVisitorGroup
+            .users
+            .select("Id")();
+
+        return visitors.length;
+    }
+    catch (error) {
+        console.error("Error fetching Visitors Group count:", error);
+        return 0;
+    }
+}
 }

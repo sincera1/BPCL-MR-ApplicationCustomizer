@@ -691,7 +691,7 @@
 ===================================== */
 
 .footerSection {
-  background: #d0a100;
+ background: #5F9DF7;
   padding: 14px 20px;
   margin-top: 15px;
   width: 100%;
@@ -774,3 +774,18 @@
     font-size: 16px;
     // vertical-align: middle;
 }
+
+
+ 
+.visitorCount {
+  font-size: 14px;
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 600;
+}
+.footerDivider {
+  width: 2px !important;
+  height: 18px !important;
+  background-color: #fff !important;
+}
+ 

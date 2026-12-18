@@ -32,6 +32,7 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
   private _service!: Services;
   private _menuItems: IMenuItem[] = [];
   private _clockInterval: number | undefined;
+  private _visitorCount: number = 0;
 
   public async onInit(): Promise<void> {
 
@@ -45,9 +46,11 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
 
     this._menuItems = await this._service.getMasterMenu();
 
+
     await this._renderTop();
 
     this._startDateTimeClock();
+    this._visitorCount = await this._service.getVisitorsGroupCount();
 
     this._renderBottom();
 
@@ -318,7 +321,7 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
 
     <div class="d-flex">
  
-    <a  id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="My Team">
+    <a  id="myTeamMenu" target="_blank" rel="noopener noreferrer" title="Iconnect">
   <img src="${info}" class="${styles.menuequicklinksIcon}" alt="info" />
  
   </a>
@@ -452,23 +455,30 @@ export default class BpclMrApplicationCustomizerApplicationCustomizer
     footer.id = 'bpcl-footer';
 
     footer.innerHTML = `
-
+ 
       <div class="${styles.footerSection}">
-
+ 
         <div class="${styles.footerContent}">
-
+ 
           <div class="${styles.footerLeft}">
             © ${year}
             Bharat Petroleum Corporation Limited
           </div>
-
+ 
           <div class="${styles.footerRight}">
+ 
+      <span class="${styles.visitorCount}">
+        Site Visitors: ${this._visitorCount.toLocaleString('en-IN')}
+      </span>
+ 
+       <span class="${styles.footerDivider}"></span>
+ 
             <a href="#">Feedback</a>
             <a href="#">Help</a>
           </div>
-
+ 
         </div>
-
+ 
       </div>
     `;
 
