@@ -133,6 +133,7 @@
   font-weight: 600;
   white-space: nowrap;
   text-transform: capitalize !important;
+  padding: 12px 0px;
 }
 
 .navLink:hover {
@@ -690,7 +691,7 @@
 ===================================== */
 
 .footerSection {
-  background: #5F9DF7;
+  background: #d0a100;
   padding: 14px 20px;
   margin-top: 15px;
   width: 100%;
@@ -771,5 +772,5 @@
 .navLink i {
     margin-right: 3px;
     font-size: 16px;
-    
+    // vertical-align: middle;
 }
